@@ -1,0 +1,27 @@
+
+{
+  "tickers": [
+    "BBCA.JK",
+    "BBRI.JK",
+    "BMRI.JK",
+    "BBNI.JK",
+    "BRIS.JK",
+    "TLKM.JK",
+    "ASII.JK",
+    "UNTR.JK",
+    "ANTM.JK",
+    "MDKA.JK",
+    "ADRO.JK",
+    "PGAS.JK",
+    "ICBP.JK",
+    "INDF.JK",
+    "AMRT.JK",
+    "KLBF.JK",
+    "UNVR.JK",
+    "JSMR.JK",
+    "CPIN.JK",
+    "GOTO.JK"
+  ],
+  "start_date": "2020-01-01",
+  "end_date": null
+}
