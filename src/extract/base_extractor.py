@@ -14,41 +14,38 @@ class BaseExtractor(ABC):
         self.file_prefix = file_prefix
         self.timezone = ZoneInfo("Asia/Jakarta")
 
-        @abstractmethod
-        def extract(self):
-            """"Extraction logic must be implemented in subclasses"""
-            pass
+    @abstractmethod
+    def extract(self):
+        """"Extraction logic must be implemented in subclasses"""
+        pass
 
-        def save(self, df):
-            "save extracted data as Parquet file"
+    def save(self, df):
+        "save extracted data as Parquet file"
+        self.output_dir.mkdir(
+            parents=True,
+            exist_ok=True
+        )
 
-            self.output_dir.mkdir(
-                parents=True,
-                exist_ok=True
-            )
+        timestamp = datetime.now(self.timezone).strftime("%Y%m%d_%H%M%S")
+        file_path = (
+            self.output_dir /
+            f"{self.file_prefix}_{timestamp}.parquet"
+        )
 
-            timestamp = datetime.now(self.timezone).strftime("%Y%m%d_%H%M%S")
+        df.to_parquet(file_path, index=False, engine="pyarrow")
+        print(f"Data saved: {file_path}")
+        print(f"Total rows: {len(df)}")
 
-            file_path = (
-                self.output_dir /
-                f"{self.file_prefix}_{timestamp}.parquet"
-            )
+        return file_path
 
-            df.to_parduet(file_path, index=False, engine="pyarrow")
+    def run(self):
+        "run the extraction process"
+        print(f"\nRunning {self.__class__.__name__}")
+        df = self.extract()
 
-            print(f"Data saved: {file_path}")
-            print(f"Total rows: {len(df)}")
+        if df is None or df.empty:
+            raise RuntimeError("Extraction return None")
 
-            return file_path
+        self.save(df)
 
-        def run(self):
-            "run the extraction process"
-            print(f"\nRunning {self.__class__.__name__}")
-
-            df = self.extract()
-
-            if df in None or df.empty:
-                raise RuntimeError("Extraction return None")
-
-            self.save(df)
-            return df
+        return df

@@ -36,7 +36,7 @@ class StockPriceExtractor(BaseExtractor):
                     continue
 
                 df = df.reset_index()
-                df.colunmns = [
+                df.columns = [
                     str(col).lower().replace(" ", "_") for col in df.columns
                 ]
 
@@ -46,7 +46,7 @@ class StockPriceExtractor(BaseExtractor):
 
                 df.insert(0, "ticker", ticker)
 
-                df["ingested_at"] = pd.TimedeltaIndex.now(
+                df["ingested_at"] = pd.Timestamp.now(
                     tz="Asia/Jakarta"
                 )
 
@@ -58,3 +58,13 @@ class StockPriceExtractor(BaseExtractor):
 
             except Exception as error:
                 print(f"Failed {ticker}: {error}")
+
+        if not  extracted_data:
+            raise RuntimeError('No stock price data was extracted')
+
+        result = pd.concat(
+            extracted_data,
+            ignore_index=True
+        )
+
+        return result

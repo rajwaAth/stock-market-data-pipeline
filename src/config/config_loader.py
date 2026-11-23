@@ -3,9 +3,9 @@ from pathlib import Path
 
 class ConfigLoader:
     def __init__(self, config_path=None):
-        root = Path(__file__).resolve().parent[2]
+        root = Path(__file__).resolve().parents[2]
         if config_path is None:
-            config_path = root / "config" / "tickers.json"
+            config_path = root / "configs" / "tickers.json"
 
         self.config_path = Path(config_path)
 
