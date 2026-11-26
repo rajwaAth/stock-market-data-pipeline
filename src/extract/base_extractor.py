@@ -26,7 +26,7 @@ class BaseExtractor(ABC):
             exist_ok=True
         )
 
-        timestamp = datetime.now(self.timezone).strftime("%Y%m%d_%H%M%S")
+        timestamp = datetime.now(self.timezone).strftime("%Y%m%d")
         file_path = (
             self.output_dir /
             f"{self.file_prefix}_{timestamp}.parquet"
