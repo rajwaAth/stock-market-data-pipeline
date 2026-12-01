@@ -1,0 +1,33 @@
+dataset,col_name,data_type,missing_count,missing_persentage,unique_count
+stock_prices,ticker,str,0,0.0,20
+stock_prices,date,"datetime64[ms, Asia/Jakarta]",0,0.0,1667
+stock_prices,open,float64,0,0.0,2801
+stock_prices,high,float64,0,0.0,2839
+stock_prices,low,float64,0,0.0,2799
+stock_prices,close,float64,0,0.0,2822
+stock_prices,adj_close,float64,0,0.0,13795
+stock_prices,volume,int64,0,0.0,32257
+stock_prices,ingested_at,"datetime64[us, Asia/Jakarta]",0,0.0,20
+corporate_actions,ticker,str,0,0.0,19
+corporate_actions,event_date,"datetime64[us, Asia/Jakarta]",0,0.0,460
+corporate_actions,event_type,str,0,0.0,2
+corporate_actions,event_value,float64,0,0.0,408
+corporate_actions,ingested_at,"datetime64[us, Asia/Jakarta]",0,0.0,1
+stock_reference,ticker,str,0,0.0,20
+stock_reference,company_name,str,0,0.0,20
+stock_reference,sector,str,0,0.0,9
+stock_reference,industry,str,0,0.0,14
+stock_reference,currency,str,0,0.0,1
+stock_reference,exchange,str,0,0.0,1
+stock_reference,country,str,0,0.0,1
+stock_reference,website,str,0,0.0,20
+stock_reference,company_type,str,0,0.0,1
+stock_reference,ingested_at,"datetime64[us, Asia/Jakarta]",0,0.0,20
+financial_statements,ticker,str,0,0.0,20
+financial_statements,period_end_date,object,0,0.0,11
+financial_statements,period_type,str,0,0.0,2
+financial_statements,statement_type,str,0,0.0,3
+financial_statements,metric_name,str,0,0.0,248
+financial_statements,metric_value,float64,0,0.0,19076
+financial_statements,currency,str,0,0.0,2
+financial_statements,ingested_at,"datetime64[us, Asia/Jakarta]",0,0.0,27055

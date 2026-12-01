@@ -1,0 +1,5 @@
+dataset,file_name,row_count,col_count,duplicate_rows,size
+stock_prices,stock_prices_20261201.parquet,32784,9,0,2.47
+corporate_actions,corporate_actions_20261201.parquet,528,5,0,0.03
+stock_reference,stock_reference_20261201.parquet,20,10,0,0.0
+financial_statements,financial_statements_20261201.parquet,27055,8,0,3.88

@@ -1,12 +1,21 @@
+from pathlib import Path
+
 from src.config.config_loader import ConfigLoader
 
 from src.extract.stock_price_extractor import StockPriceExtractor
 from src.extract.corporate_actions_extractor import CorporateActionsExtractor
 from src.extract.financial_statements_extractor import FinancialStatementsExtractor
 from src.extract.stock_reference_extractor import StockReferenceExtractor
+from src.validation.dataset_profiler import DatasetProfiler
+from src.validation.data_quality_checker import DataQualityChecker
 
 import warnings
 warnings.filterwarnings("ignore")
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+RAW_DATA_DIR = PROJECT_ROOT / "data" / "raw"
+REPOTR_DIR = PROJECT_ROOT / "report" / "data profile"
 
 def main():
     config = ConfigLoader().load()
@@ -40,7 +49,17 @@ def main():
         if status == "SUCCESS":
             print(f"{name:<22}: SUCCESS")
         else:
-            print(f"{name:<22}: FAILED")     
+            print(f"{name:<22}: FAILED")    
+
+    print("============== DATA VALIDATION ==============")
+
+    print("Running Data Profiling")
+    profiler = DatasetProfiler(RAW_DATA_DIR, REPOTR_DIR)
+    profiler.run()
+
+    print("Data Quality Validation")
+    validation = DataQualityChecker(RAW_DATA_DIR, REPOTR_DIR)
+    validation.run() 
 
 if __name__ == '__main__':
     main()

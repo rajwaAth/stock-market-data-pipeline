@@ -1,0 +1,33 @@
+dataset,check_name,status,failed_records,details
+stock_prices,required_columns,PASS,0,Missing columns: []
+stock_prices,missing_values_ticker,PASS,0,Missing values in ticker
+stock_prices,missing_values_date,PASS,0,Missing values in date
+stock_prices,missing_values_open,PASS,0,Missing values in open
+stock_prices,missing_values_high,PASS,0,Missing values in high
+stock_prices,missing_values_low,PASS,0,Missing values in low
+stock_prices,missing_values_close,PASS,0,Missing values in close
+stock_prices,missing_values_adj_close,PASS,0,Missing values in adj_close
+stock_prices,missing_values_volume,PASS,0,Missing values in volume
+stock_prices,duplicate_business_keys,PASS,0,"Duplicate keys: ['ticker', 'date']"
+stock_prices,stock_price_validity,PASS,0,Check negative OHLC values and High < Low
+corporate_actions,required_columns,PASS,0,Missing columns: []
+corporate_actions,missing_values_ticker,PASS,0,Missing values in ticker
+corporate_actions,missing_values_event_date,PASS,0,Missing values in event_date
+corporate_actions,missing_values_event_type,PASS,0,Missing values in event_type
+corporate_actions,missing_values_event_value,PASS,0,Missing values in event_value
+corporate_actions,duplicate_business_keys,PASS,0,"Duplicate keys: ['ticker', 'event_date', 'event_type', 'event_value']"
+stock_reference,required_columns,PASS,0,Missing columns: []
+stock_reference,missing_values_ticker,PASS,0,Missing values in ticker
+stock_reference,missing_values_company_name,PASS,0,Missing values in company_name
+stock_reference,missing_values_currency,PASS,0,Missing values in currency
+stock_reference,missing_values_exchange,PASS,0,Missing values in exchange
+stock_reference,missing_values_company_type,PASS,0,Missing values in company_type
+stock_reference,duplicate_business_keys,PASS,0,Duplicate keys: ['ticker']
+financial_statements,required_columns,PASS,0,Missing columns: []
+financial_statements,missing_values_ticker,PASS,0,Missing values in ticker
+financial_statements,missing_values_period_end_date,PASS,0,Missing values in period_end_date
+financial_statements,missing_values_period_type,PASS,0,Missing values in period_type
+financial_statements,missing_values_statement_type,PASS,0,Missing values in statement_type
+financial_statements,missing_values_metric_name,PASS,0,Missing values in metric_name
+financial_statements,missing_values_metric_value,PASS,0,Missing values in metric_value
+financial_statements,duplicate_business_keys,PASS,0,"Duplicate keys: ['ticker', 'period_end_date', 'period_type', 'statement_type', 'metric_name']"
